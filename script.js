@@ -9,7 +9,7 @@ timer for saving the time in seconds
 let map;
 let steps = 0;
 let points = 0;
-let startTime = null;
+let startTime = 0;
 let timer = null;
 // coordinates for the csun buildings
 /*
@@ -48,56 +48,71 @@ function initMap() {
     // event listener for double click 
     map.addListener("dblclick", questionAnswer);
 }
-
+// function for checking answers (correct or incorrect)
 function questionAnswer(event) {
+    // ends when the steps have reached the end
     if (steps == locations.length) {
         return
     }
+    // timer is starting when its null
     if (timer == null) {
         startTimer();
     }
-
+    // get the coordinates from the borders (north, south, east and west)
+    // necessary for drawing rectangles
     let border = locations[steps].borders;
     let building = new google.maps.LatLngBounds (
         {lat: border.south, lng: border.west },
         {lat: border.north, lng: border.east}
     );
-
+    // using coordinates and check if a answer is correct or not
+    // draw an rectangle at that position and mark it as green if its correct
+    // write it in the textbar on the left side
     if (building.contains(event.latLng)) {
         $("#result").append('<div class="correct">' + locations[steps].name + 'Answer is correct</div>');
-        drawArea(border, "green");
+        const rectangle = new google.maps.Rectangle({
+            map: map,
+            bounds: border,
+            strokeColor: "green",
+            fillColor: "green",
+            fillOpacity: 0.35
+        });
         points = points + 1;
     }else {
+        // if it is the wrong location then mark it as red
+        // draw an rectangle at that position
+        // show if its correct or incorrect on the left side
         $("#result").append('<div class="wrong">' + locations[steps].name + ': Wrong location</div>');
-        drawArea(border, "red");
+        const rectangle = new google.maps.Rectangle({
+            map: map,
+            bounds: border,
+            strokeColor: "red",
+            fillColor: "red",
+            fillOpacity: 0.35
+        });
     }
-
+    // go to the next one
     steps = steps + 1;
-
+    // if you have not reached the end of question then show the next one
     if (steps < locations.length) {
         showQuestion();
     } else {
-        clearInterval(timer);
+        // if you have reached the end of the quiz show the results and the end time then clear the time interval after that
         $("#question").text("Quiz finished");
         $("#result").text(points + " Correct! " + (locations.length - points) + " Incorrect." + "(" + startTime + ")");
+        clearInterval(timer);
     }
 }
 
-function drawArea(borders, color){
-    new google.maps.Rectangle({
-        map: map,
-        bounds: borders,
-        strokeColor: color,
-        fillColor: color,
-        fillOpacity: 0.35,
-        clickable: false
-    });
+// function for timer counter 
+// it shows the seconds for each count
+function seconds() {
+    startTime = startTime + 1;
+    $("#timer").text("Time: " + startTime + " Seconds");
 }
-
+// function it starts the counter
+// it executes it second by second
 function startTimer() {
-    timer = setInterval(function() {
-        startTime = startTime + 1;
-        $("#timer").text("Time: " + startTime);
-    }, 1000);
+    timer = setInterval(seconds, 1000);
 }
 
