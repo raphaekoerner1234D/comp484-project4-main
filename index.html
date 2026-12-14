@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- css file -->
+    <link rel="stylesheet" href="style.css">
+    <title>CSUN Campus Map Quiz</title>
+</head>
+<body>
+    <!-- text bar container-->
+    <div class="textBar">
+        <!-- titles for map quiz and purpose-->
+        <h1>Map Quiz.</h1>
+        <h2>Please double click on the map the location of:</h2>
+        <!-- putting questions, results, and timer by id-->
+        <div id="question"></div>
+        <div id="result"></div>
+        <div id="timer"></div>
+    </div>
+    <!-- for showing map -->
+    <div class="map"></div>
+    <!-- using scripts (jquery scripts, my js script and google api my key and callback script)-->
+     <!-- jquery link: https://releases.jquery.com-->
+    <script src="https://code.jquery.com/jquery-3.8.0.js" integrity="sha256-/kBJEgNvXFuC0vfFREdzfv7vyPT1es3X+YuHXzwOmtA=" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+    <!--google api link: https://developers.google.com/maps/documentation/javascript/load-maps-js-api -->
+    <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB6JbL-N07FZIbHDayTLIFmvzIaZbZu0BA&loading=async&callback=initMap"></script>
+    
+</body>
+</html>

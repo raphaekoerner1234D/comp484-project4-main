@@ -1,0 +1,60 @@
+/* 
+adjustments for the whole body content
+color, spaces and display 
+*/
+body {
+    background-color: black;
+    margin: 20px;
+    color: yellow;
+    display: flex;
+}
+/* 
+adjustments for the text bar on the left side of the page
+width and text align position center
+*/
+.textBar {
+    width: 40%;
+    text-align: center;
+}
+/*
+title color for h1 and h2 
+*/
+h1, h2 {
+    color: brown;
+}
+/*
+minimum adjustments for my map 
+width, height and spaces 
+*/
+.map {
+    width: 60%;
+    height: 600px;
+    margin: 10px;
+}
+/*
+font and spaces for all questions
+*/
+#question {
+    font-size: 20px;
+    padding: 20px;
+}
+/*
+font and spaces for the timer
+*/
+#timer {
+    font-size: 20px;
+    margin: 10px;
+}
+/*
+color for correct answers
+*/
+.correct {
+    color: green; 
+}
+/*
+color for incorrect answers
+*/
+.wrong {
+    color: red; 
+}
+
