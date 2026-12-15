@@ -99,7 +99,7 @@ function questionAnswer(event) {
     } else {
         // if you have reached the end of the quiz show the results and the end time then clear the time interval after that
         $("#question").text("Quiz finished");
-        $("#result").text(points + " Correct! " + (locations.length - points) + " Incorrect." + "(" + startTime + ")");
+        $("#result").text(points + " Correct! " + (locations.length - points) + " Incorrect.");
         clearInterval(timer);
     }
 }
