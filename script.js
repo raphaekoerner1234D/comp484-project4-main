@@ -30,7 +30,7 @@ let locations = [locationOne, locationTwo, locationThree, locationFour, location
 // function question for all building locations 
 // each step(0 - 4) in the array has a location and coordinates 
 function showQuestion() {
-    $("#question").text("Where is the following location: " + locations[steps].name + " ?");
+    $("#question").html("Where is the following location: " + '<br>' + locations[steps].name  + " ?");
 }
 // thats the callback function for google maps
 function initMap() {
